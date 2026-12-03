@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nossa Casa</string>
+    <string name="title_activity_main">Nossa Casa</string>
+    <string name="package_name">com.example.nossacasa</string>
+    <string name="custom_url_scheme">com.example.nossacasa</string>
+</resources>
