@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function email() {
+      return request.auth.token.email.lower();
+    }
+
+    function allowed() {
+      return signedIn() && email() in [
+        'lucilbilll@gmail.com',
+        'dikadetudoporsuzyoliveira@gmail.com',
+        'santanaelen79@gmail.com',
+        'michelfranca2009@gmail.com'
+      ];
+    }
+
+    function admin() {
+      return allowed() && email() in [
+        'lucilbilll@gmail.com',
+        'dikadetudoporsuzyoliveira@gmail.com'
+      ];
+    }
+
+    match /lancamentos/{entryId} {
+      allow read: if allowed();
+      allow create: if allowed()
+        && request.resource.data.createdBy == email()
+        && (admin() || request.resource.data.tipo == 'DESPESA');
+      allow update, delete: if admin();
+    }
+
+    match /configuracoes/{configId} {
+      allow read: if allowed();
+      allow create, update, delete: if admin() && configId == 'cartao';
+    }
+
+    match /controle/{documentId} {
+      allow read: if allowed();
+      allow create, update, delete: if admin();
+    }
+  }
+}
