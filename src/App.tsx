@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Home, ChartNoAxesColumn, Settings, Plus, Pencil, Trash2, Camera, Image as ImageIcon, FileText, UserRound, ChevronDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, Home, ChartNoAxesColumn, Settings, Pencil, Trash2, Camera, Image as ImageIcon, FileText, UserRound, ChevronDown } from 'lucide-react';
 
 type Kind = 'RECEITA' | 'DESPESA';
 type Status = 'Pago' | 'Pendente';
