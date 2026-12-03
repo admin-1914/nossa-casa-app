@@ -42,6 +42,7 @@ const cloudEntry=(entry:Entry,createdBy:string)=>{const {receiptData: _receiptDa
 
 export default function App(){
  const [user,setUser]=useState<User|null>(null);
+ const [photoFailed,setPhotoFailed]=useState(false);
  const [authLoading,setAuthLoading]=useState(true);
  const [authBusy,setAuthBusy]=useState(false);
  const [authError,setAuthError]=useState('');
@@ -57,7 +58,7 @@ export default function App(){
  const role=roleFor(email);
  const isAdmin=role==='admin';
 
- useEffect(()=>onAuthStateChanged(auth,(current)=>{setUser(current);setAuthLoading(false);setAuthError('')}),[]);
+ useEffect(()=>onAuthStateChanged(auth,(current)=>{setUser(current);setPhotoFailed(false);setAuthLoading(false);setAuthError('')}),[]);
  useEffect(()=>{localStorage.setItem(STORAGE,JSON.stringify(entries))},[entries]);
  useEffect(()=>{localStorage.setItem(CARD,JSON.stringify(card))},[card]);
 
@@ -143,8 +144,8 @@ export default function App(){
  if(!user)return <div className="auth-screen"><div className="auth-card"><div className="brand-mark"><Home size={25}/></div><h1>Nossa Casa</h1><p>Entre com sua conta Google autorizada para acessar os dados compartilhados da construção.</p><button className="button primary google-login" onClick={login} disabled={authBusy}>{authBusy?'Conectando...':'Entrar com Google'}</button>{authError&&<p className="error">{authError}</p>}<small>Somente as quatro contas familiares autorizadas podem acessar este aplicativo.</small></div></div>;
  if(!role)return <div className="auth-screen"><div className="auth-card"><ShieldCheck size={32}/><h1>Acesso não autorizado</h1><p>A conta <strong>{email}</strong> não está cadastrada para usar o Nossa Casa.</p><button className="button outline" onClick={logout}>Sair e trocar de conta</button></div></div>;
 
- return <div className="app-shell">
- <header className="topbar"><div className="brand"><div className="brand-mark"><Home size={23}/></div><div><h1>Nossa Casa</h1><p>Controle da construção</p></div></div><div className="header-right"><div className="desktop-nav"><Nav tab={tab} setTab={setTab} isAdmin={isAdmin}/></div><button className="profile-button" type="button" title="Sair da conta" onClick={logout}>{user.photoURL?<img className="profile-photo" src={user.photoURL} alt="Foto do perfil"/>:<span className="profile-avatar"><UserRound size={21}/></span>}<span className="profile-label">{user.displayName||email} · {isAdmin?'Administrador':'Compras'}</span><LogOut size={15}/></button></div></header>
+ return <div className={Capacitor.isNativePlatform()?'app-shell native-app':'app-shell'}>
+ <header className="topbar"><div className="brand"><div className="brand-mark"><Home size={23}/></div><div><h1>Nossa Casa</h1><p>Controle da construção</p></div></div><div className="header-right"><div className="desktop-nav"><Nav tab={tab} setTab={setTab} isAdmin={isAdmin}/></div><button className="profile-button" type="button" title="Sair da conta" onClick={logout}>{user.photoURL&&!photoFailed?<img className="profile-photo" src={user.photoURL} alt="Foto do perfil" referrerPolicy="no-referrer" onError={()=>setPhotoFailed(true)}/>:<span className="profile-avatar"><UserRound size={21}/></span>}<span className="profile-label">{user.displayName||email} · {isAdmin?'Administrador':'Compras'}</span><LogOut size={15}/></button></div></header>
  <main className="main-content">
  {!syncReady&&<p className="sync-notice">Conectando e sincronizando os dados da família...</p>}{syncError&&<p className="error sync-error">{syncError}</p>}
  {tab==='construction'&&<>

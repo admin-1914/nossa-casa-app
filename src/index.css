@@ -15,3 +15,62 @@
 
 
 .auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f7f6ef}.auth-card{width:min(100%,410px);padding:32px 28px;background:#fff;border:1px solid #f1dfaa;border-radius:22px;box-shadow:0 12px 35px #17243b12;text-align:center}.auth-card .brand-mark{margin:0 auto 16px}.auth-card h1{margin:0 0 10px;font-size:25px;color:#17243b}.auth-card p{font-size:14px;line-height:1.55;color:#64748b;margin:0 0 20px}.auth-card small{display:block;margin-top:18px;color:#718096;font-size:11px;line-height:1.5}.auth-card .error{margin-top:14px;color:#b91c1c}.google-login{margin-top:4px}.profile-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #d7dfeb}.sync-notice{margin:0;padding:10px 13px;border-radius:10px;background:#fff8dc;color:#795b00;font-size:12px}.sync-error{margin:0;padding:10px 13px;background:#fff0f0;border-radius:10px}.profile-button:disabled{opacity:.6}@media(max-width:760px){.auth-card{padding:27px 21px}.profile-photo{width:36px;height:36px}.profile-button>svg{display:none}}
+
+
+/* Experiência nativa: não depende da largura física reportada pelo Android. */
+.native-app.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 112px;
+}
+.native-app .topbar {
+  height: 64px;
+  min-height: 64px;
+  padding: 0 16px;
+  gap: 10px;
+}
+.native-app .brand { gap: 10px; min-width: 0; }
+.native-app .brand-mark { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 13px; }
+.native-app .brand h1 { font-size: 18px; line-height: 1.15; white-space: nowrap; }
+.native-app .brand p { display: none; }
+.native-app .desktop-nav { display: none !important; }
+.native-app .header-right { margin-left: auto; gap: 0; }
+.native-app .profile-button { padding: 3px; margin: 0; border: 0; background: transparent; }
+.native-app .profile-label,
+.native-app .profile-button > svg { display: none !important; }
+.native-app .profile-photo,
+.native-app .profile-avatar { width: 38px; height: 38px; }
+.native-app .main-content { width: 100%; max-width: none; padding: 13px 14px 20px; gap: 13px; }
+.native-app .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.native-app .summary-card { min-width: 0; padding: 12px; }
+.native-app .summary-card small { font-size: 11px; }
+.native-app .summary-card strong { font-size: 19px; }
+.native-app .top-grid,
+.native-app .content-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.native-app .bottom-nav {
+  position: fixed;
+  z-index: 50;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: auto;
+  height: 70px;
+  padding: 6px 8px;
+  border: 1px solid #f0dfad;
+  border-radius: 22px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 8px 28px rgba(23,36,59,.15);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.native-app .bottom-nav button { border-radius: 16px; font-size: 11px; gap: 4px; }
+.native-app .bottom-nav button svg { width: 21px; height: 21px; }
+.native-app .bottom-nav button.active { background: #fff1b8; }
+.native-app .panel { min-width: 0; }
+.native-app .history-head { align-items: center; }
+.native-app .history-head h2 { font-size: 17px; }
+.native-app .form-panel h2 { font-size: 19px; }
+.native-app input,
+.native-app select,
+.native-app button { -webkit-tap-highlight-color: transparent; }
