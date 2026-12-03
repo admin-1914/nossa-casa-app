@@ -1,7 +1,0 @@
-node_modules
-dist
-*.local
-.claude/
-.DS_Store
-Thumbs.db
-*.log

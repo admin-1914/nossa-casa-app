@@ -23,3 +23,17 @@ OBSERVAÇÕES:
 - Os comprovantes ficam no armazenamento local e há limite de 2 MB por arquivo para evitar exceder a capacidade do localStorage.
 - A captura pela câmera depende da permissão de câmera concedida ao aplicativo.
 - Não usar esta versão como base compartilhada entre os quatro celulares até implementar autenticação, backend e regras de autorização.
+
+
+ATUALIZACAO MOBILE - CAMERA E NAVEGACAO
+- A acao Tirar foto usa o plugin nativo @capacitor/camera e solicita a camera traseira diretamente.
+- Enviar arquivo continua abrindo o seletor de arquivos/galeria.
+- Relatorios, Configuracoes e edicao de lancamento possuem botao de voltar com seta.
+- A camera mantém o limite atual de comprovante de 2 MB e o arquivo continua local no aparelho.
+
+Apos extrair este projeto, na pasta raiz execute:
+  npm install
+  npm run build
+  npx cap sync android
+
+Depois, se a sincronizacao regenerar android/capacitor-cordova-android-plugins/build.gradle, confira a ultima chamada cdvPluginPostBuildExtras: caso volte a aparecer sem declaracao, reaplique a protecao que foi necessaria nesta instalacao antes de compilar.
