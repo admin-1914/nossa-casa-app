@@ -31,7 +31,7 @@ service cloud.firestore {
       allow read: if allowed();
       allow create: if allowed()
         && request.resource.data.createdBy == email()
-        && (admin() || request.resource.data.tipo == 'DESPESA');
+        && (admin() || request.resource.data.kind == 'DESPESA');
       allow update, delete: if admin();
     }
 
