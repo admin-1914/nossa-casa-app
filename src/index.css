@@ -21,7 +21,7 @@
 .native-app.app-shell {
   min-height: 100vh;
   min-height: 100dvh;
-  padding-bottom: 112px;
+  padding-bottom: 78px;
 }
 .native-app .topbar {
   height: 64px;
@@ -50,22 +50,32 @@
 .native-app .bottom-nav {
   position: fixed;
   z-index: 50;
-  left: 12px;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  width: auto;
-  height: 70px;
-  padding: 6px 8px;
+  left: 50%;
+  right: auto;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min( calc(100% - 36px), 350px );
+  height: 54px;
+  padding: 4px 7px;
   border: 1px solid #f0dfad;
-  border-radius: 22px;
+  border-radius: 18px;
   background: rgba(255,255,255,.97);
-  box-shadow: 0 8px 28px rgba(23,36,59,.15);
+  box-shadow: 0 5px 18px rgba(23,36,59,.13);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  gap: 3px;
+  opacity: 1;
+  visibility: visible;
+  transition: transform .22s ease, opacity .18s ease, visibility .18s ease;
 }
-.native-app .bottom-nav button { border-radius: 16px; font-size: 11px; gap: 4px; }
-.native-app .bottom-nav button svg { width: 21px; height: 21px; }
+.native-app .bottom-nav.nav-hidden {
+  transform: translate(-50%, calc(100% + 18px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.native-app .bottom-nav button { border-radius: 13px; font-size: 9px; gap: 2px; }
+.native-app .bottom-nav button svg { width: 18px; height: 18px; }
 .native-app .bottom-nav button.active { background: #fff1b8; }
 .native-app .panel { min-width: 0; }
 .native-app .history-head { align-items: center; }
@@ -84,3 +94,15 @@
 .back-button:hover{background:#ffe99a}
 .native-app .page-heading{margin-bottom:16px}
 .native-app .back-button{width:40px;height:40px;flex-basis:40px;border-radius:13px}
+
+/* Seções de configurações e backup. */
+
+.settings-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e8edf3; }
+.settings-section h3 { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:#17243b; font-size:16px; }
+.backup-section > .button { margin-top:12px; }
+.restore-row { display:grid; gap:9px; margin-top:18px; }
+.restore-row label { margin:0; }
+.restore-row input[type="file"] { display:block; width:100%; margin-top:6px; padding:9px; border:1px dashed #cbd5e1; border-radius:10px; background:#f8fafc; font-size:12px; }
+.backup-warning { margin-top:12px; padding:10px 12px; border-radius:10px; background:#fff7df; color:#795b00; font-size:11px; line-height:1.5; }
+.button-spinner { width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:button-spin .7s linear infinite; }
+@keyframes button-spin { to { transform:rotate(360deg); } }
