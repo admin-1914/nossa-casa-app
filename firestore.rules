@@ -37,7 +37,9 @@ service cloud.firestore {
 
     match /configuracoes/{configId} {
       allow read: if allowed();
-      allow create, update, delete: if admin() && configId == 'cartao';
+      allow create, update: if admin()
+        && configId in ['cartao', 'orcamentoConstrucao'];
+      allow delete: if admin() && configId == 'cartao';
     }
 
     match /controle/{documentId} {
